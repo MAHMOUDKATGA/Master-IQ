@@ -1,0 +1,22 @@
+{
+  "name": "Master IQ",
+  "short_name": "MasterIQ",
+  "description": "Premium Mobile IQ Testing Application",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0c",
+  "theme_color": "#00f3ff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3106/3106841.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3106/3106841.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Master IQ - مقياس الذكاء العالمي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00f3ff">
+    <!-- Google Fonts: Inter and Cairo for Arabic support -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Inter:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PWA Support -->
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+
+<body>
+    <div id="app" class="app-container">
+        <!-- Language Selector Overlay (Bottom) -->
+        <div class="lang-selector-wrap">
+            <button id="lang-menu-btn" class="glass-btn-sm">
+                <i class="fas fa-globe"></i>
+                <span id="current-lang-label">العربية</span>
+            </button>
+            <div id="lang-dropdown" class="lang-dropdown hidden">
+                <button class="lang-opt" data-lang="ar">العربية</button>
+                <button class="lang-opt" data-lang="en">English</button>
+                <button class="lang-opt" data-lang="tr">Türkçe</button>
+                <button class="lang-opt" data-lang="zh">中文</button>
+                <button class="lang-opt" data-lang="de">Deutsch</button>
+                <button class="lang-opt" data-lang="fr">Français</button>
+                <button class="lang-opt" data-lang="ja">日本語</button>
+            </div>
+        </div>
+
+        <!-- Splash / Welcome Screen -->
+        <section id="welcome-screen" class="screen active">
+            <div class="glass-card main-card">
+                <div class="logo-container">
+                    <div class="logo-glow"></div>
+                    <i class="fas fa-brain fa-4x pulse-icon"></i>
+                </div>
+                <h1 class="premium-title" id="ui-title">Master IQ</h1>
+                <div class="high-score-wrap" id="high-score-container" style="display: none;">
+                    <i class="fas fa-crown"></i>
+                    <span id="ui-high-score-label">أعلى نتيجة:</span>
+                    <span id="high-score-val">0</span>
+                </div>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="ui-feat-1">تحليل دقيق للذكاء المنطقي</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-clock"></i>
+                        <span id="ui-feat-2">تحدي غير محدود</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span id="ui-feat-3">نتائج فورية ومفصلة</span>
+                    </div>
+                </div>
+                <div class="action-buttons-vertical">
+                    <button id="start-btn-init" class="primary-btn pulse-on-hover">
+                        <i class="fas fa-play" id="start-btn-icon"></i>
+                        <span id="ui-start-btn">ابدأ الاختبار الآن</span>
+                    </button>
+                    <button id="rush-mode-btn" class="primary-btn rush-btn-glow">
+                        <i class="fas fa-bolt"></i>
+                        <span id="ui-rush-btn">السباق المنطقي (Blitz)</span>
+                    </button>
+                    <button id="ranking-btn" class="secondary-btn">
+                        <i class="fas fa-medal"></i>
+                        <span id="ui-ranking-btn">قائمة التصنيفات</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Difficulty Selection Screen -->
+        <section id="difficulty-screen" class="screen">
+            <div class="glass-card main-card">
+                <header class="quiz-header">
+                    <h2 id="ui-difficulty-title">اختر مستوى التحدي</h2>
+                </header>
+                <div class="difficulty-grid">
+                    <button class="difficulty-card easy" data-level="easy">
+                        <div class="diff-icon"><i class="fas fa-feather"></i></div>
+                        <div class="diff-info">
+                            <h3 id="ui-diff-easy">سهل</h3>
+                            <p id="ui-diff-desc-easy">مناسب للأطفال أو للتسلية البسيطة</p>
+                        </div>
+                    </button>
+                    <button class="difficulty-card normal active" data-level="normal">
+                        <div class="diff-icon"><i class="fas fa-brain"></i></div>
+                        <div class="diff-info">
+                            <h3 id="ui-diff-normal">متوسط</h3>
+                            <p id="ui-diff-desc-normal">اختبار الذكاء التقليدي المتوازن</p>
+                        </div>
+                    </button>
+                    <button class="difficulty-card hard" data-level="hard">
+                        <div class="diff-icon"><i class="fas fa-fire"></i></div>
+                        <div class="diff-info">
+                            <h3 id="ui-diff-hard">صعب</h3>
+                            <p id="ui-diff-desc-hard">أسئلة معقدة تتطلب تركيزاً عالياً</p>
+                        </div>
+                    </button>
+                    <button class="difficulty-card impossible" data-level="impossible">
+                        <div class="diff-icon"><i class="fas fa-skull"></i></div>
+                        <div class="diff-info">
+                            <h3 id="ui-diff-impossible">مستحيل</h3>
+                            <p id="ui-diff-desc-impossible">تحدي شبه مستحيل</p>
+                        </div>
+                    </button>
+                </div>
+                <div class="action-buttons">
+                    <button id="start-quiz-btn" class="primary-btn">
+                        <span id="ui-start-btn-final">ابدأ الاختبار</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <button id="diff-back-btn" class="secondary-btn">
+                        <span id="ui-back-btn">رجوع</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen">
+            <header class="quiz-header">
+                <div class="progress-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div class="status-bar">
+                    <span id="question-count">السؤال 1</span>
+                    <div class="timer" id="timer">
+                        <i class="far fa-clock"></i>
+                        <span id="timer-text">15:00</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="quiz-content">
+                <div class="question-card glass-card">
+                    <h2 id="question-text">جاري تحميل السؤال...</h2>
+                    <div id="question-image" class="question-img-container hidden">
+                        <!-- Space for visual IQ questions -->
+                    </div>
+                </div>
+
+                <div id="options-container" class="options-grid">
+                    <!-- Options buttons injected here -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button class="secondary-btn" id="quiz-back-btn">
+                    <i class="fas fa-home"></i>
+                    <span id="ui-home-btn-quiz">الرئيسية</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen">
+            <div class="glass-card result-card">
+                <div class="result-header">
+                    <i class="fas fa-award fa-3x"></i>
+                    <h2 id="ui-result-title">نتيجتك النهائية</h2>
+                </div>
+
+                <div class="score-display">
+                    <div class="iq-label" id="ui-iq-label">مستوى الـ IQ تقديراً:</div>
+                    <div id="iq-score" class="score-number">120</div>
+                    <div id="iq-level" class="level-badge">ذكي جداً</div>
+                </div>
+
+                <div class="stats-summary">
+                    <div class="stat-box">
+                        <span class="stat-label" id="ui-correct-label">الأسئلة المجابة</span>
+                        <span id="correct-answers" class="stat-val">15</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label" id="ui-time-label">الوقت المستغرق</span>
+                        <span id="time-taken" class="stat-val">10:24</span>
+                    </div>
+                </div>
+
+                <!-- Stats Breakdown -->
+                <div class="stats-breakdown">
+                    <div class="breakdown-item">
+                        <div class="breakdown-info">
+                            <span id="ui-math-label">الذكاء الرياضي</span>
+                            <span id="math-stat">0%</span>
+                        </div>
+                        <div class="breakdown-bar">
+                            <div id="math-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="breakdown-info">
+                            <span id="ui-logic-label">الذكاء المنطقي</span>
+                            <span id="logic-stat">0%</span>
+                        </div>
+                        <div class="breakdown-bar">
+                            <div id="logic-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="result-description" class="result-desc"></p>
+
+                <div class="action-buttons">
+                    <button id="restart-btn" class="primary-btn pulse-on-hover">
+                        <i class="fas fa-redo"></i>
+                        <span id="ui-restart-btn">إعادة الاختبار</span>
+                    </button>
+                    <button id="home-btn" class="secondary-btn">
+                        <i class="fas fa-home"></i>
+                        <span id="ui-home-btn">الرئيسية</span>
+                    </button>
+                    <button id="share-btn" class="secondary-btn">
+                        <i class="fas fa-share-alt"></i>
+                        <span>مشاركة النتيجة</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard Screen -->
+        <section id="leaderboard-screen" class="screen">
+            <div class="glass-card main-card">
+                <div class="result-header">
+                    <i class="fas fa-trophy fa-3x" style="color: #ffd700;"></i>
+                    <h2 id="ui-leaderboard-title">قائمة أفضل 10 نتائج</h2>
+                </div>
+
+                <div class="leaderboard-container">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th id="ui-score-header">النتيجة</th>
+                                <th id="ui-date-header">التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Scores injected here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="leaderboard-back-btn" class="primary-btn">
+                        <i class="fas fa-home"></i>
+                        <span id="ui-back-from-leaderboard">الرجوع للرئيسية</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logic Rush Screen -->
+        <section id="rush-screen" class="screen">
+            <div class="glass-card main-card rush-card">
+                <div class="rush-header">
+                    <div class="rush-timer-radial">
+                        <svg width="80" height="80">
+                            <circle class="timer-bg" cx="40" cy="40" r="35"></circle>
+                            <circle id="rush-timer-clip" class="timer-progress" cx="40" cy="40" r="35"
+                                stroke-dasharray="220" stroke-dashoffset="0"></circle>
+                        </svg>
+                        <span id="rush-time-text">5.0</span>
+                    </div>
+                    <div class="rush-score-badge">
+                        <span id="ui-combo-label">سلسلة:</span>
+                        <span id="rush-current-streak">0</span>
+                    </div>
+                </div>
+
+                <div class="rush-content">
+                    <h2 id="rush-question-text">...</h2>
+                    <div id="rush-options" class="options-grid"></div>
+                </div>
+
+                <div class="rush-footer">
+                    <button id="rush-back-btn" class="secondary-btn-sm transparent-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Background Elements -->
+    <div class="bg-decoration">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
